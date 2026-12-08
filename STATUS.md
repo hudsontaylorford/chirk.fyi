@@ -15,7 +15,7 @@ Everything up to Nov 16's "fixes-3":
 - Hosts added to their own guest lists as going (new events, co-hosts, copies only)
 
 
-## Ready, not live yet (`my-match`)
+## Went live Dec 8 (`my-match`)
 - Gift exchange on the host page: a host who's in the exchange gets **See who you’re giving to** under "Names drawn for N ✓". It opens their own reply page, which shows only their match; everyone else's stays tucked behind "Trouble with the draw?". No database step.
 - Known: the walkthrough's home-page step fails now that its Thanksgiving test event (Nov 26) is in the past; everything else passes.
 ## Waiting for review (Nov 23, `photo-color-iphone`)
