@@ -379,7 +379,7 @@ for (const [who, amount, kind] of [["Lee", "20"], ["Hudson", "55", "cashout"], [
   await pokerIn(h, who, amount, kind);
 }
 await h.goto(pokerHost);
-assert.match(await h.textContent("main"), /Poker night[\s\S]*In \$100 · Out \$100 ✓ Added to settle up\.\s*Hostie hasn't cashed out, so they're counted as the \$20 left on the table/); // the host never cashed out: their $20 is what's left
+assert.match(await h.textContent("main"), /Poker night[\s\S]*In \$100 · Out \$100 ✓ Added to settle up\.\s*Host(ie)? hasn't cashed out, so they're counted as the \$20 left on the table/); // the host never cashed out: their $20 is what's left (named Hostie below, so only on a reused database)
 assert.match(await h.textContent("main"), /Lee owes Hudson \$35[\s\S]*Lee owes Sam \$5/);
 // The tiles follow what the event uses: money still owed and the pot, beside coming and replies.
 assert.match(await h.textContent("main"), /\$40\s*still owed\s*2 payments\s*\$100\s*in the pot\s*cashed out ✓/);
@@ -500,9 +500,9 @@ assert.equal(await h.locator("footer").count(), 1);
 await h.goto(B.replace("/thanksgiving-2026", "/"));
 assert.equal(await h.locator("footer").count(), 1); // a host's own device
 
-// The guest's phone lists the plan on the home page.
-await a.goto(B.replace("/thanksgiving-2026", "/"));
-assert.match(await a.textContent("main"), /Your plans[\s\S]*Thanksgiving 2026[\s\S]*Going/);
+// The guest's phone lists the plan on the home page (Picker's event is dated 2027, so this doesn't age out).
+await g.goto(ORIGIN + "/");
+assert.match(await g.textContent("main"), /Your plans[\s\S]*Thanksgiving 2026[\s\S]*Going/);
 assert.equal(await a.locator("footer").count(), 1); // a device that has replied
 
 // Copy to next year: a draft one year (52 weeks) on, hidden from guests until published.
