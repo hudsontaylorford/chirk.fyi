@@ -14,10 +14,12 @@ Everything up to Nov 16's "fixes-3":
 - Gift exchange: who's in, never-draw pairs, rules, draws, matches by email, reminders
 - Hosts added to their own guest lists as going (new events, co-hosts, copies only)
 
+## Waiting for review (Dec 8, `claude/gifted-bardeen-jg0sng`)
+- **Walkthrough fix, no app change:** `npm run check` broke once Thanksgiving (Nov 26) passed, because the home page drops past plans. Its "Your plans" step now checks a guest of the walkthrough's own 2027 event. The poker step also accepted only the name "Hostie", which is set later, so it failed on a fresh database. The full walkthrough passes on a fresh database again.
 
 ## Went live Dec 8 (`my-match`)
 - Gift exchange on the host page: a host who's in the exchange gets **See who you’re giving to** under "Names drawn for N ✓". It opens their own reply page, which shows only their match; everyone else's stays tucked behind "Trouble with the draw?". No database step.
-- Known: the walkthrough's home-page step fails now that its Thanksgiving test event (Nov 26) is in the past; everything else passes.
+
 ## Waiting for review (Nov 23, `photo-color-iphone`)
 - **Photo colors on iPhone for saved photos** (Hudson: still no Contrast color on his phone as a co-host). An iPhone reuses the copy of the photo the page already shows, and that copy can't be read for color, so a saved photo (one you didn't just upload yourself, as on a co-host's phone) read as nothing. Photo colors are now read from chirk's own copy of the photo first, and straight from the link only if that fails. A photo that never loads stops waiting after 8 seconds.
 
@@ -61,7 +63,7 @@ For Molly's brand (influencer) events, e.g. a brand ships each guest the shoe th
 - **Shipping address, no code:** rename the note question ("Shipping address", example "Street, apt, city, ZIP"). Product links go in the Message (already tappable).
 - **Invite color from the cover (look OK'd by Hudson Nov 22):** "Match the invite's color to the photo" in the Photo row, off by default. A pale shade of the photo's main color behind the invite, RSVP and reply pages, and a deep shade on the RSVP button and picked choices (white or black text, whichever reads better; Hudson, Nov 23). Body text stays black, links slate blue; contrast tested for every hue. Read on the phone before upload; pasted links from sites that block it (Pinterest) get "upload the photo instead". Recorded in `docs/CHIRK_UI_PATTERNS.md` (§1 rule 5, §2).
 - **Database step before merging:** run `db/schema.sql` again (adds `events.hide_guests`, `events.questions`, `households.answers`, `events.theme`, and moves any poll over; safe to re-run).
-- Known: the phone walkthrough (`npm run check`) stops at "Add guests" (Yan & Xu) locally on main too, so not from this change. Not built: required questions, answers in the reply email to hosts.
+- Not built: required questions, answers in the reply email to hosts.
 
 ## Went live Nov 21 (`polls`)
 - **Polls:** one question per event, in the event form's new Poll row (under More options until it's set): a question and its choices, one per line (up to 10). Anyone replying, Going or not, can pick any in the RSVP form. The invite shows each choice with its vote count and a Vote link; the host page shows the counts and who picked what (Edit poll opens the row); the guest's own page says what they picked. Copy to next year keeps the poll, not the votes. Clearing the question turns it off.
