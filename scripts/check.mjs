@@ -667,6 +667,11 @@ await h.goto(giftHost);
 await h.click("button:text-is('Email everyone their match')");
 await h.waitForSelector("text=Email only sends from the live site.");
 assert.equal(await h.locator("text=giving a gift to").count(), 0); // hosts aren't spoiled
+// …but a host who's in it can open their own match (and only theirs) in one tap.
+await h.click("a:text-is('See who you’re giving to')");
+await h.waitForURL(/\/r\//);
+assert.match(await h.textContent("section:has(h2:has-text('Gift exchange'))"), /giving a gift to/);
+await h.goto(giftHost);
 await h.click("label.choice-check:has-text('Cal')"); // untick Cal
 await h.click('button:has-text("Save who")');
 await h.waitForSelector("text=draw again to include everyone");

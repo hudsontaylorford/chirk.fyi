@@ -17,6 +17,9 @@ Everything up to Nov 16's "fixes-3":
 ## Waiting for review (Dec 8, `claude/gifted-bardeen-jg0sng`)
 - **Walkthrough fix, no app change:** `npm run check` broke once Thanksgiving (Nov 26) passed, because the home page drops past plans. Its "Your plans" step now checks a guest of the walkthrough's own 2027 event. The poker step also accepted only the name "Hostie", which is set later, so it failed on a fresh database. The full walkthrough passes on a fresh database again.
 
+## Went live Dec 8 (`my-match`)
+- Gift exchange on the host page: a host who's in the exchange gets **See who you’re giving to** under "Names drawn for N ✓". It opens their own reply page, which shows only their match; everyone else's stays tucked behind "Trouble with the draw?". No database step.
+
 ## Waiting for review (Nov 23, `photo-color-iphone`)
 - **Photo colors on iPhone for saved photos** (Hudson: still no Contrast color on his phone as a co-host). An iPhone reuses the copy of the photo the page already shows, and that copy can't be read for color, so a saved photo (one you didn't just upload yourself, as on a co-host's phone) read as nothing. Photo colors are now read from chirk's own copy of the photo first, and straight from the link only if that fails. A photo that never loads stops waiting after 8 seconds.
 
