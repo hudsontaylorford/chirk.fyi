@@ -116,6 +116,8 @@ export async function Gifts({ data, token, host, inside = false }: { data: Event
                 {changed && <span className="text-soft"> Who&apos;s in has changed since, so draw again to include everyone.</span>}
               </p>
             )}
+            {/* A host who's in it opens their own reply page, which shows only their match. */}
+            {me?.gift_in && draws.get(me.id) && <a href={`/${slug}/r/${me.token}`} className="link tap text-[16px] font-semibold">See who you’re giving to</a>}
             <div className="flex flex-wrap items-center gap-2">
               <GiftButton
                 action={drawGifts.bind(null, slug)} label={draws.size ? "Draw again" : "Draw names"}

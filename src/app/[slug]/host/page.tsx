@@ -273,7 +273,8 @@ export default async function HostPage({ params }: { params: Promise<{ slug: str
       )}
 
       {(event.costs_on || event.poker_on) && <Costs data={data} token={null} host inside />}
-      {event.gift_on && <Gifts data={data} token={null} host inside />}
+      {/* The host's own reply, so a host who's in the exchange can reach their own match (and only theirs). */}
+      {event.gift_on && <Gifts data={data} token={households.find((h) => h.email?.toLowerCase() === me.email)?.token ?? null} host inside />}
 
       <h2 className="mt-8 text-[20px] font-bold">Event</h2>
       <form action={act.saveEvent.bind(null, slug)} className="mt-3 space-y-3">
